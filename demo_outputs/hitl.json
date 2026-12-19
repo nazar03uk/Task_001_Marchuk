@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "approve",
+    "interrupted": true,
+    "next_before_resume": [
+      "risky_tools"
+    ],
+    "pending": {
+      "name": "booking_confirm",
+      "args": {
+        "dates": "2026-06-10/2026-06-13",
+        "hotel": "Hotel Arts Barcelona",
+        "total_cost": 620,
+        "currency": "EUR"
+      },
+      "id": "call_14143136278357018078"
+    },
+    "booking_executed": true,
+    "booking_log": [
+      {
+        "booking_id": "BK-0001",
+        "hotel": "Hotel Arts Barcelona",
+        "dates": "2026-06-10/2026-06-13",
+        "total_cost": 620.0,
+        "currency": "EUR",
+        "status": "confirmed"
+      }
+    ],
+    "final_answer": "Бронювання готелю **Hotel Arts Barcelona** на період **2026-06-10/2026-06-13** на суму **620 EUR** успішно підтверджено! \n\nID бронювання: `BK-0001` (Статус: `confirmed`)."
+  },
+  {
+    "scenario": "reject",
+    "interrupted": true,
+    "next_before_resume": [
+      "risky_tools"
+    ],
+    "pending": {
+      "name": "booking_confirm",
+      "args": {
+        "dates": "2026-06-10/2026-06-13",
+        "currency": "EUR",
+        "hotel": "Hotel Arts Barcelona",
+        "total_cost": 620
+      },
+      "id": "call_3598969099682159519"
+    },
+    "booking_executed": false,
+    "booking_log": [],
+    "final_answer": "Бронювання готелю **Hotel Arts Barcelona** на дати з 2026-06-10 по 2026-06-13 на суму 620 EUR **було скасовано оператором** (причина: \"Занадто дорого\"). \n\nЯкщо ви хочете підібрати інший, більш бюджетний варіант готелю чи скоригувати деталі поїздки, будь ласка, звертайтеся!"
+  }
+]

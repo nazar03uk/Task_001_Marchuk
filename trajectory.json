@@ -1,0 +1,87 @@
+{
+  "query": "Яка погода в Барселоні 2026-06-10 і які 5 визначних місць варто побачити? Порахуй відстань від Києва до Барселони.",
+  "stop_reason": "completed",
+  "total_steps": 3,
+  "total_time_ms": 2243,
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "Яка погода в Барселоні 2026-06-10 і які 5 визначних місць варто побачити? Порахуй відстань від Києва до Барселони.",
+      "output": "[{\"name\": \"weather_lookup\", \"args\": {\"date\": \"2026-06-10\", \"city\": \"Барселона\"}, \"id\": \"call_18322818960115010636\"}, {\"name\": \"attraction_search\", \"args\": {\"city\": \"Барселона\", \"limit\": 5, \"category\": \"all\"}, \"id\": \"call_18322818960115011403\"}, {\"name\": \"distance_calculator\", \"args\": {\"origin\": \"Київ\", \"destination\": \"Барселона\"}, \"id\": \"call_18322818960115008074\"}]",
+      "tool_calls": [
+        {
+          "name": "weather_lookup",
+          "args": {
+            "date": "2026-06-10",
+            "city": "Барселона"
+          },
+          "id": "call_18322818960115010636"
+        },
+        {
+          "name": "attraction_search",
+          "args": {
+            "city": "Барселона",
+            "limit": 5,
+            "category": "all"
+          },
+          "id": "call_18322818960115011403"
+        },
+        {
+          "name": "distance_calculator",
+          "args": {
+            "origin": "Київ",
+            "destination": "Барселона"
+          },
+          "id": "call_18322818960115008074"
+        }
+      ],
+      "timestamp": "2026-12-19T20:23:33.805621+00:00",
+      "duration_ms": 888
+    },
+    {
+      "step_number": 1,
+      "node_name": "tools",
+      "input": "[{\"name\": \"weather_lookup\", \"args\": {\"date\": \"2026-06-10\", \"city\": \"Барселона\"}, \"id\": \"call_18322818960115010636\"}, {\"name\": \"attraction_search\", \"args\": {\"city\": \"Барселона\", \"limit\": 5, \"category\": \"all\"}, \"id\": \"call_18322818960115011403\"}, {\"name\": \"distance_calculator\", \"args\": {\"origin\": \"Київ\", \"destination\": \"Барселона\"}, \"id\": \"call_18322818960115008074\"}]",
+      "output": "{\"status\": \"ok\", \"data\": {\"city\": \"Барселона\", \"date\": \"2026-06-10\", \"temp_c\": 24, \"condition\": \"Сонячно\", \"wind_ms\": 4, \"rain_chance\": 10, \"source\": \"mock\"}} | {\"status\": \"ok\", \"data\": {\"city\": \"Барселона\", \"category\": \"all\", \"attractions\": [{\"name\": \"Sagrada Familia\", \"category\": \"architecture\", \"hours\": 2, \"price_eur\": 26}, {\"name\": \"Park Güell\", \"category\": \"architecture\", \"hours\": 2, \"price_eur\": 10}, {\"name\": \"Готичний квартал\", \"category\": \"history\", \"hours\": 2, \"price_eur\": 0}, {\"name\": \"Casa Batlló\", \"category\": \"architecture\", \"hours\": 1, \"price_eur\": 35}, {\"name\": \"Ринок La Boqueria\", \"category\": \"food\", \"hours\": 1, \"price_eur\": 0}]}} | {\"status\": \"ok\", \"data\": {\"origin\": \"Київ\", \"destination\": \"Барселона\", \"distance_km\": 2394.5, \"approx_flight_hours\": 3.2, \"source\": \"mock-haver…",
+      "tool_calls": [
+        {
+          "name": "weather_lookup",
+          "args": {
+            "date": "2026-06-10",
+            "city": "Барселона"
+          },
+          "id": "call_18322818960115010636"
+        },
+        {
+          "name": "attraction_search",
+          "args": {
+            "city": "Барселона",
+            "limit": 5,
+            "category": "all"
+          },
+          "id": "call_18322818960115011403"
+        },
+        {
+          "name": "distance_calculator",
+          "args": {
+            "origin": "Київ",
+            "destination": "Барселона"
+          },
+          "id": "call_18322818960115008074"
+        }
+      ],
+      "timestamp": "2026-12-19T20:23:33.809815+00:00",
+      "duration_ms": 3
+    },
+    {
+      "step_number": 2,
+      "node_name": "agent",
+      "input": "{\"status\": \"ok\", \"data\": {\"origin\": \"Київ\", \"destination\": \"Барселона\", \"distance_km\": 2394.5, \"approx_flight_hours\": 3.2, \"source\": \"mock-haversine\"}}",
+      "output": "Ось актуальна інформація для вашої подорожі до Барселони:\n\n### ☀️ Погода в Барселоні (10 червня 2026 року)\n* **Температура:** +24°C\n* **Стан:** Сонячно\n* **Ймовірність опадів:** 10%\n* **Вітер:** 4 м/с\n\n### 🏛️ Топ-5 визначних місць Барселони\n1. **Sagrada Familia** — всесвітньо відомий шедевр архітектури Антоніо Гауді *(вартість квитка: €26)*.\n2. **Park Güell** — барвистий парк із мозаїчними елементами та панорамним видом на місто від того ж архітектора *(вартість квитка: €10)*.\n3. **Готичний квартал** — історичний центр міста з вузькими середньовічними вулицями та атмосферою старовини *(безплатно)*.\n4. **Casa Batlló** — ще одна видатна будівля авторства Гауді з унікальним хвилястим дизайном фасаду *(вартість квитка: €35)*.\n5. **Ринок La Boqueria** — знаменитий гастрономічний ринок на бульва…",
+      "tool_calls": [],
+      "timestamp": "2026-12-19T20:23:35.157072+00:00",
+      "duration_ms": 1346
+    }
+  ]
+}
